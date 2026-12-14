@@ -42,7 +42,7 @@ jobs:
           eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
           brew install openssl@3
           binary="$(brew --prefix openssl@3)/bin/openssl"
-          if ! "$binary" cmp -help 2>&1 | grep -q -- "-ref_cert"; then echo "the installed OpenSSL has no -ref_cert option, so the KUR interoperability coverage would disappear" >&2; exit 1; fi
+          if ! help="$("$binary" cmp -help 2>&1)" || ! grep -q -- "-ref_cert" <<<"$help"; then echo "the installed OpenSSL has no -ref_cert option, so the KUR interoperability coverage would disappear" >&2; exit 1; fi
           echo "OPENSSL_BIN=$binary" >> "$GITHUB_ENV"
 
       # The log is written outside the working tree so that it cannot be mistaken for an uncommitted
