@@ -38,7 +38,7 @@ jobs:
           REF_NAME: ${{ github.ref_name }}
         run: |
           version="${DISPATCH_VERSION:-$REF_NAME}"
-          if ! printf '%s\n' "$version" | grep -Eq '^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$'; then
+          if ! grep -Eq '^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$' <<<"$version"; then
             echo "Release version must be a stable SemVer tag such as v0.1.0, got ${version}" >&2
             exit 1
           fi
@@ -72,7 +72,7 @@ jobs:
               false) state=published ;;
               *) echo "Unexpected release state for ${VERSION}: ${lookup}" >&2; exit 1 ;;
             esac
-          elif printf '%s\n' "$lookup" | grep -q 'release not found'; then
+          elif grep -q 'release not found' <<<"$lookup"; then
             state=missing
           else
             echo "Could not determine whether ${VERSION} is already released: ${lookup}" >&2
