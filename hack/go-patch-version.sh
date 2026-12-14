@@ -60,7 +60,7 @@ if [ -z "$latest" ]; then
 fi
 # The value is interpolated into a sed replacement below, so anything but a Go version is refused
 # before either file is touched.
-if ! printf '%s\n' "$latest" | grep -Eq '^[0-9]+\.[0-9]+(\.[0-9]+)?$'; then
+if ! grep -Eq '^[0-9]+\.[0-9]+(\.[0-9]+)?$' <<<"$latest"; then
   echo "error: $releases_url reported '$latest', which is not a Go version" >&2
   exit 1
 fi

@@ -85,7 +85,7 @@ log "stopping the container so the database is written out"
 
 log "taking the configured state out of the persistence volume"
 "${CONTAINER_TOOL}" cp "${BUILD_CONTAINER}:/mnt/persistent/." - > "${CONTEXT_DIR}/state/persistent.tar"
-if ! tar -tf "${CONTEXT_DIR}/state/persistent.tar" | grep -q '^\./ejbcadb\.mv\.db$'; then
+if ! listing="$(tar -tf "${CONTEXT_DIR}/state/persistent.tar")" || ! grep -q '^\./ejbcadb\.mv\.db$' <<<"$listing"; then
     echo "the collected state carries no database, the configuration did not survive the shutdown" >&2
     exit 1
 fi
