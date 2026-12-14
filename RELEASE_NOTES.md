@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented in this file.
 
+## [0.6.1] - 14 Dec 2026
+
+This release fixes six vulnerabilities in the Go standard library and golang.org/x/net. Behavior is unchanged from 0.6.0.
+
+### Project maintenance
+
+* **Go 1.27.5 and golang.org/x/net v0.64.0** - Fix GO-2026-7037 (CVE-2026-97048), GO-2026-7038 (CVE-2026-97050), GO-2026-7039 (CVE-2026-97049), GO-2026-7049 (CVE-2026-97053), GO-2026-7051 (CVE-2026-97044) and GO-2026-7052 (CVE-2026-97047) in `net/http`, `mime/multipart` and `encoding/json`. Building from source needs Go 1.27.5.
+
 ## [0.6.0] - 12 Nov 2026
 
 This release adds **IR enrollment with RA-verified proof of possession** that reads no workload private key and **TLS client certificates** for CMP endpoints that require them. It also fixes two vulnerabilities reported for 0.5.0.
